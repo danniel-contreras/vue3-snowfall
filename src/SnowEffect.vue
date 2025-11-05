@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from "vue";
+import { ref, onMounted, onUnmounted, computed, watch } from "vue";
 
 interface Props {
   quantity?: number;
@@ -76,6 +76,16 @@ onMounted(() => {
   initSnowflakes();
   animate();
 });
+
+watch(
+  () => [props.quantity, props.size, props.speed, props.color, props.imageUrl],
+  () => {
+    cancelAnimationFrame(animationId.value!)
+    initSnowflakes()
+    animate()
+  },
+  { deep: true }
+)
 
 onUnmounted(() => {
   if (animationId.value !== null) {
