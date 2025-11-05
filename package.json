@@ -1,6 +1,6 @@
 {
   "name": "vue3-snowfall",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A Vue 3 component for adding a snowfall effect to your application.",
   "main": "dist/vue3-snowfall.umd.js",
   "module": "dist/vue3-snowfall.es.js",
