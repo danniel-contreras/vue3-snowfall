@@ -1,37 +1,37 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from "vue";
 
 interface Props {
-  quantity?: number
-  speed?: number
-  imageUrl?: string
-  size?: number
-  color?: string
+  quantity?: number;
+  speed?: number;
+  imageUrl?: string;
+  size?: number;
+  color?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   quantity: 50,
   speed: 1,
-  imageUrl: '',
+  imageUrl: "",
   size: 20,
-  color: '#ffffff'
-})
+  color: "#ffffff",
+});
 
 interface Snowflake {
-  id: number
-  x: number
-  y: number
-  size: number
-  speedY: number
-  speedX: number
-  opacity: number
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+  speedY: number;
+  speedX: number;
+  opacity: number;
 }
 
-const snowflakes = ref<Snowflake[]>([])
-const animationId = ref<number | null>(null)
+const snowflakes = ref<Snowflake[]>([]);
+const animationId = ref<number | null>(null);
 
 const createSnowflake = (id: number): Snowflake => {
-  const baseSize = props.size
+  const baseSize = props.size;
   return {
     id,
     x: Math.random() * 100,
@@ -39,51 +39,51 @@ const createSnowflake = (id: number): Snowflake => {
     size: baseSize * (0.5 + Math.random() * 0.5),
     speedY: (0.5 + Math.random() * 1.5) * props.speed,
     speedX: (Math.random() - 0.5) * 0.5 * props.speed,
-    opacity: 0.5 + Math.random() * 0.5
-  }
-}
+    opacity: 0.5 + Math.random() * 0.5,
+  };
+};
 
 const initSnowflakes = () => {
   snowflakes.value = Array.from({ length: props.quantity }, (_, i) => ({
     ...createSnowflake(i),
-    y: Math.random() * 100
-  }))
-}
+    y: Math.random() * 100,
+  }));
+};
 
 const animate = () => {
-  snowflakes.value = snowflakes.value.map(flake => {
-    let newY = flake.y + flake.speedY * 0.1
-    let newX = flake.x + flake.speedX * 0.1
+  snowflakes.value = snowflakes.value.map((flake) => {
+    let newY = flake.y + flake.speedY * 0.1;
+    let newX = flake.x + flake.speedX * 0.1;
 
     if (newY > 100) {
-      return createSnowflake(flake.id)
+      return createSnowflake(flake.id);
     }
 
-    if (newX < -5) newX = 105
-    if (newX > 105) newX = -5
+    if (newX < -5) newX = 105;
+    if (newX > 105) newX = -5;
 
     return {
       ...flake,
       y: newY,
-      x: newX
-    }
-  })
+      x: newX,
+    };
+  });
 
-  animationId.value = requestAnimationFrame(animate)
-}
+  animationId.value = requestAnimationFrame(animate);
+};
 
 onMounted(() => {
-  initSnowflakes()
-  animate()
-})
+  initSnowflakes();
+  animate();
+});
 
 onUnmounted(() => {
   if (animationId.value !== null) {
-    cancelAnimationFrame(animationId.value)
+    cancelAnimationFrame(animationId.value);
   }
-})
+});
 
-const useImage = computed(() => props.imageUrl.trim() !== '')
+const useImage = computed(() => props.imageUrl.trim() !== "");
 </script>
 
 <template>
@@ -100,10 +100,17 @@ const useImage = computed(() => props.imageUrl.trim() !== '')
         height: `${flake.size}px`,
         opacity: flake.opacity,
         backgroundImage: useImage ? `url(${imageUrl})` : 'none',
-        color: !useImage ? color : 'inherit'
       }"
     >
-      <span v-if="!useImage">❄</span>
+      <span
+        v-if="!useImage"
+        :style="{
+          color: color,
+          fontSize: `${flake.size}px`,
+        }"
+      >
+        ❄
+      </span>
     </div>
   </div>
 </template>
