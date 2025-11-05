@@ -1,0 +1,30 @@
+{
+  "name": "vue3-snowfall",
+  "version": "1.0.1",
+  "description": "A Vue 3 component for adding a snowfall effect to your application.",
+  "main": "dist/vue3-snowfall.umd.js",
+  "module": "dist/vue3-snowfall.es.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npx tsc && vue-tsc --declaration --emitDeclarationOnly --outDir dist/types && vite build"
+  },
+  "keywords": [],
+  "author": "Daniel Contreras<contrerasdannniel@gmail.com>",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.0",
+    "vite-plugin-dts": "^4.5.4",
+    "vue-tsc": "^3.1.3"
+  }
+}
