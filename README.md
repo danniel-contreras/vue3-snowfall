@@ -1,13 +1,11 @@
-Perfecto ✅ aquí tienes un **README.md completo** para tu paquete [`vue3-snowfall`](https://www.npmjs.com/package/vue3-snowfall):
-
----
-
-````md
 # ❄️ vue3-snowfall
 
 Un elegante efecto de nieve para Vue 3, listo para usar con soporte para imágenes personalizadas, intensidad, tamaño y velocidad.
 
-![Vue 3 Snowfall Demo](https://raw.githubusercontent.com/yourusername/vue3-snowfall/main/demo.gif)
+![Vue 3 Snowfall Demo](https://raw.githubusercontent.com/danniel-contreras/vue3-snowfall/main/demo.gif)
+
+
+🎮 **Demo en vivo:** [https://vue3-snowfall.netlify.app](https://vue3-snowfall.netlify.app)
 
 ---
 
